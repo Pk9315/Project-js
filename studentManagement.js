@@ -170,3 +170,87 @@ function generateStudentReport(student) {
 generateStudentReport(studentDetails[0])
 console.log("---------------------------")
 generateStudentReport(studentDetails[1])
+
+// Count Passed Students
+console.log("-----------------------")
+function getTotalPassedStudents(student){
+    let count = 0
+    for(let i = 0; i < student.length; i++){
+        if(student[i].result === "Pass"){
+            count++
+        }
+    }
+    return count
+}
+console.log("Number of Passed Students", getTotalPassedStudents(studentDetails))
+
+console.log("----------------------------")
+// Count Failed Students
+
+function getTotalFailedStudents(student){
+    let count = 0
+    for(let i = 0; i<student.length; i++){
+        if(student[i].result === "Fail"){
+            count++
+        }
+    }
+    return count
+}
+console.log("Number of Failed Students: ", getTotalFailedStudents(studentDetails))
+
+// Calculation Class Average
+
+function calculationClassAverage(student){
+    let classAverage = 0
+    
+    for(let i = 0; i < student.length; i++){
+        classAverage += student[i].percentage
+    }
+    let averagePercentage =  classAverage / student.length
+    return averagePercentage
+}
+console.log("Class Average: ", calculationClassAverage(studentDetails))
+
+console.log("---------------------------------")
+
+function getStudentLowest(student){
+    let lowestStudent = student[0]
+    for(let i = 1; i<student.length; i++){
+        if(student[i].totalMarks < lowestStudent.totalMarks){
+            lowestStudent = student[i]
+        }
+    }
+    return lowestStudent
+}
+console.log("Lowest Scoring Student: ", getStudentLowest(studentDetails))
+
+// Complete Class Report.
+console.log("---------------------------------")
+
+function generateClassReport(student){
+    let totalStudents = student.length
+    console.log("Total Student: " + totalStudents + "\n" + "Total Passed Student: " + getTotalPassedStudents(student)+ "\n" + 
+    "Total Failed Student: " + getTotalFailedStudents(student)+ "\n" + 
+    "Calculate Class Average: " + calculationClassAverage(student)+ "\n" + 
+    "Student Top: " + getStudentTop(student).name+ "-" + getStudentTop(student).totalMarks + "\n" + 
+    "Student lowest Scoring: " + getStudentLowest(student).name +"-" + getStudentLowest(student).totalMarks)
+}
+generateClassReport(studentDetails)
+
+
+// Test case
+studentDetails[2].marks.maths = 20
+studentDetails[2].marks.english = 10
+studentDetails[2].marks.science = 15
+
+console.log(studentDetails)
+
+console.log(calculateTotalMarks(studentDetails[2]))
+console.log(calculatePercentage(studentDetails[2]))
+console.log(calculateGrade(studentDetails[2]))
+console.log(calculateResult(studentDetails[2]))
+
+console.log(getTotalPassedStudents(studentDetails))
+console.log(getTotalFailedStudents(studentDetails))
+console.log(calculationClassAverage(studentDetails))
+generateClassReport(studentDetails)
